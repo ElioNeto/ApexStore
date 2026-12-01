@@ -148,7 +148,7 @@ jobs:
       # cargo-audit 0.21 and earlier abort with "unsupported CVSS version: 4.0"
       # on the current advisory database, so the job reported nothing while two
       # live advisories sat in Cargo.lock. Pin a version that can parse it.
-      - uses: taiki-e/install-action@1919c4a95903d2c33e4a221102edca87309fc14b  # v2.89.0
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83  # v2.90.11
         with:
           tool: cargo-audit@0.22.2,cargo-deny@0.16.4
       # Fails on vulnerabilities. Warnings (unmaintained / unsound transitives)
