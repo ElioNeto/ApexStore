@@ -9,119 +9,119 @@ by hand -- edits are overwritten. The workflow commits only when the numbers
 actually change, and fails rather than publishing an empty table.
 
 <!-- BENCHMARK_RESULTS_START -->
-> Auto-updated by CI on **2026-12-11 17:52 UTC** — [view run](https://github.com/ElioNeto/ApexStore/actions/runs/48840133059)
-> Runner: `Linux` (GitHub-hosted). Commit: `c8314d9c39d4e267d98b3b47388dd5d637761d04`.
+> Auto-updated by CI on **2026-12-13 15:46 UTC** — [view run](https://github.com/ElioNeto/ApexStore/actions/runs/49129308775)
+> Runner: `Linux` (GitHub-hosted). Commit: `2296a7f7ad684dde361e5ba7e1bdafeb3421a44e`.
 
 **📝 Write**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `write_single/10` | 54.916 µs | 🟡 |
-| `write_single/1024` | 77.932 µs | 🟡 |
-| `write_batch_1000/1000` | 57.135 ms | 🟠 |
-| `write_batch_10000/10000` | 575.06 ms | 🔴 |
-| `memtable_flush_8/8` | 71.789 ms | 🟠 |
-| `sstable_flush/10000` | 16.322 ms | 🟠 |
-| `write_size_10_100/10x100` | 57.591 µs | 🟡 |
-| `write_size_100_10000/100x10000` | 102.24 µs | 🟡 |
-| `key_updates/10k_keys` | 399.43 ms | 🔴 |
-| `delete_operations/10k_keys` | 395.44 ms | 🔴 |
+| `write_single/10` | 67.776 µs | 🟡 |
+| `write_single/1024` | 79.467 µs | 🟡 |
+| `write_batch_1000/1000` | 67.510 ms | 🟠 |
+| `write_batch_10000/10000` | 692.84 ms | 🔴 |
+| `memtable_flush_8/8` | 64.160 ms | 🟠 |
+| `sstable_flush/10000` | 15.670 ms | 🟠 |
+| `write_size_10_100/10x100` | 70.415 µs | 🟡 |
+| `write_size_100_10000/100x10000` | 94.006 µs | 🟡 |
+| `key_updates/10k_keys` | 263.00 ms | 🔴 |
+| `delete_operations/10k_keys` | 246.00 ms | 🔴 |
 
 **📚 Read**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `read_memtable/1000` | 261.79 µs | 🟡 |
-| `read_memtable/10000` | 288.89 µs | 🟡 |
-| `read_sstable_cold/1000` | 483.86 µs | 🟡 |
-| `read_sstable_cold/10000` | 521.21 µs | 🟡 |
-| `read_sstable_warm/1000` | 473.65 µs | 🟡 |
-| `read_sstable_warm/10000` | 588.62 µs | 🟡 |
-| `read_latency/memtable_1k` | 240.29 µs | 🟡 |
-| `read_latency/sstable_cold_1k` | 480.63 µs | 🟡 |
-| `read_memtable_latency/memtable_1k` | 239.72 µs | 🟡 |
-| `read_sstable_warm_latency/sstable_warm_1k` | 483.73 µs | 🟡 |
-| `read_latency_memtable_1k/memtable_1k` | 285.78 µs | 🟡 |
-| `read_latency_memtable_100k/memtable_100k` | 51.191 ms | 🟠 |
-| `read_latency_sstable_1k/sstable_warm_1k` | 522.90 µs | 🟡 |
-| `read_latency_sstable_100k/sstable_warm_100k` | 251.70 ms | 🔴 |
+| `read_memtable/1000` | 178.01 µs | 🟡 |
+| `read_memtable/10000` | 184.78 µs | 🟡 |
+| `read_sstable_cold/1000` | 306.48 µs | 🟡 |
+| `read_sstable_cold/10000` | 317.34 µs | 🟡 |
+| `read_sstable_warm/1000` | 309.15 µs | 🟡 |
+| `read_sstable_warm/10000` | 372.47 µs | 🟡 |
+| `read_latency/memtable_1k` | 166.68 µs | 🟡 |
+| `read_latency/sstable_cold_1k` | 313.18 µs | 🟡 |
+| `read_memtable_latency/memtable_1k` | 166.67 µs | 🟡 |
+| `read_sstable_warm_latency/sstable_warm_1k` | 308.96 µs | 🟡 |
+| `read_latency_memtable_1k/memtable_1k` | 296.71 µs | 🟡 |
+| `read_latency_memtable_100k/memtable_100k` | 42.366 ms | 🟠 |
+| `read_latency_sstable_1k/sstable_warm_1k` | 527.48 µs | 🟡 |
+| `read_latency_sstable_100k/sstable_warm_100k` | 226.10 ms | 🔴 |
 
 **🔍 Scan**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `scan_sequential/1000` | 581.56 µs | 🟡 |
-| `scan_sequential/10000` | 5.9268 ms | 🟠 |
-| `full_scan/1000` | 466.00 µs | 🟡 |
-| `full_scan/10000` | 5.9056 ms | 🟠 |
-| `range_scan_100/100` | 4.4429 ms | 🟠 |
-| `prefix_scan_100/100` | 4.7875 ms | 🟠 |
-| `prefix_scan_1000/1000` | 4.7707 ms | 🟠 |
-| `iteration_sorted/1000` | 504.11 µs | 🟡 |
-| `iteration_sorted/10000` | 5.9270 ms | 🟠 |
-| `scan_limit_10/10` | 3.9611 ms | 🟠 |
-| `scan_limit_100/100` | 3.9840 ms | 🟠 |
-| `scan_pagination/10` | 41.242 ms | 🟠 |
-| `scan_pagination/100` | 460.79 ms | 🔴 |
+| `scan_sequential/1000` | 322.74 µs | 🟡 |
+| `scan_sequential/10000` | 3.2434 ms | 🟠 |
+| `full_scan/1000` | 469.67 µs | 🟡 |
+| `full_scan/10000` | 5.9758 ms | 🟠 |
+| `range_scan_100/100` | 4.4525 ms | 🟠 |
+| `prefix_scan_100/100` | 4.5654 ms | 🟠 |
+| `prefix_scan_1000/1000` | 4.5825 ms | 🟠 |
+| `iteration_sorted/1000` | 501.95 µs | 🟡 |
+| `iteration_sorted/10000` | 6.0377 ms | 🟠 |
+| `scan_limit_10/10` | 3.9117 ms | 🟠 |
+| `scan_limit_100/100` | 3.8955 ms | 🟠 |
+| `scan_pagination/10` | 40.678 ms | 🟠 |
+| `scan_pagination/100` | 441.05 ms | 🔴 |
 
 **🌐 YCSB**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `ycsb_type_a/10000` | 36.588 ms | 🟠 |
-| `ycsb_type_b/10000` | 7.8698 ms | 🟠 |
-| `ycsb_type_c/10000` | 562.69 µs | 🟡 |
-| `ycsb_type_c/100000` | 2.3098 ms | 🟠 |
+| `ycsb_type_a/10000` | 13.748 ms | 🟠 |
+| `ycsb_type_b/10000` | 2.3054 ms | 🟠 |
+| `ycsb_type_c/10000` | 637.36 µs | 🟡 |
+| `ycsb_type_c/100000` | 1.9979 ms | 🟠 |
 
 **⚡ Mixed Workload**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `workload_balanced/10000` | 39.591 ms | 🟠 |
-| `workload_read_heavy/10000` | 10.238 ms | 🟠 |
-| `workload_write_heavy/10000` | 119.13 ms | 🔴 |
+| `workload_balanced/10000` | 16.802 ms | 🟠 |
+| `workload_read_heavy/10000` | 3.6098 ms | 🟠 |
+| `workload_write_heavy/10000` | 24.202 ms | 🟠 |
 
 **🏗️ SSTable**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `sstable_layer_1/1` | 5.8227 ms | 🟠 |
-| `many_sstables_10/10` | 526.88 µs | 🟡 |
+| `sstable_layer_1/1` | 5.6927 ms | 🟠 |
+| `many_sstables_10/10` | 393.47 µs | 🟡 |
 
 **🧵 Bloom Filter**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `bloom_filter/10000` | 11.165 ms | 🟠 |
+| `bloom_filter/10000` | 5.5927 ms | 🟠 |
 
 **💾 Cache**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `cache_thrash_64MB/64` | 96.306 µs | 🟡 |
+| `cache_thrash_64MB/64` | 75.246 µs | 🟡 |
 
 **🧵 Concurrency**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `concurrent_1_threads/1` | 3.2364 ms | 🟠 |
+| `concurrent_1_threads/1` | 2.9960 ms | 🟠 |
 
 **💡 Memory**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `memory_pressure/small_memtable` | 256.80 µs | 🟡 |
+| `memory_pressure/small_memtable` | 199.87 µs | 🟡 |
 
 **⚙️ Other**
 
 | Benchmark | Median | Perf |
 |-----------|:------:|:----:|
-| `read_negative_bloom/negative_bloom_10k` | 1.2602 ms | 🟠 |
-| `scan_1000_keys/scan_1k` | 594.09 µs | 🟡 |
-| `write_latency_1k/write_1k` | 80.788 ms | 🟠 |
-| `write_latency_100k/write_100k` | 8.5199 s | 🔴 |
-| `write_amplification_leveled/leveled_10k_keys` | 632.81 ms | 🔴 |
-| `write_amplification_size_tiered/size_tiered_10k_keys` | 821.50 ms | 🔴 |
+| `read_negative_bloom/negative_bloom_10k` | 514.26 µs | 🟡 |
+| `scan_1000_keys/scan_1k` | 321.52 µs | 🟡 |
+| `write_latency_1k/write_1k` | 58.869 ms | 🟠 |
+| `write_latency_100k/write_100k` | 6.2030 s | 🔴 |
+| `write_amplification_leveled/leveled_10k_keys` | 529.10 ms | 🔴 |
+| `write_amplification_size_tiered/size_tiered_10k_keys` | 533.37 ms | 🔴 |
 
 <!-- BENCHMARK_RESULTS_END -->
 
